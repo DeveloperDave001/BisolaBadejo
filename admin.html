@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Bisola Badejo Bookings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body class="admin-body">
+
+  <div class="admin-nav">
+    <div class="admin-logo">
+      <span class="admin-logo-icon">📋</span>
+      <span>Bisola Badejo Admin</span>
+    </div>
+    <div class="admin-nav-links">
+      <a href="book.html" class="admin-back">← Back to Site</a>
+      <button onclick="logout()" class="admin-logout">Logout</button>
+    </div>
+  </div>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <div>
+        <h1>Booking Dashboard</h1>
+        <p>Manage and track all session booking requests</p>
+      </div>
+      <div class="admin-stats">
+        <div class="stat-card">
+          <div class="stat-icon">📥</div>
+          <div class="stat-info">
+            <span class="stat-number" id="totalBookings">0</span>
+            <span class="stat-label">Total Bookings</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon pending">⏳</div>
+          <div class="stat-info">
+            <span class="stat-number" id="pendingBookings">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon confirmed">✓</div>
+          <div class="stat-info">
+            <span class="stat-number" id="confirmedBookings">0</span>
+            <span class="stat-label">Confirmed</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon declined">✗</div>
+          <div class="stat-info">
+            <span class="stat-number" id="declinedBookings">0</span>
+            <span class="stat-label">Declined</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-email-setup" id="emailSetupBanner">
+      <div class="setup-content">
+        <div class="setup-icon">⚙️</div>
+        <div class="setup-text">
+          <strong>Email Notifications Setup Required</strong>
+          <p>To enable automatic email notifications, please configure your EmailJS credentials in <code>js/email-config.js</code></p>
+        </div>
+        <button class="setup-dismiss" onclick="dismissSetupBanner()">Dismiss</button>
+      </div>
+    </div>
+
+    <div class="admin-filters">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All Bookings</button>
+        <button class="filter-tab" data-filter="pending">Pending</button>
+        <button class="filter-tab" data-filter="confirmed">Confirmed</button>
+        <button class="filter-tab" data-filter="declined">Declined</button>
+      </div>
+      <div class="filter-search">
+        <input type="text" id="searchInput" placeholder="Search by name, organization, or reference...">
+      </div>
+    </div>
+
+    <div class="admin-table-wrapper">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Contact</th>
+            <th>Session Type</th>
+            <th>Date & Time</th>
+            <th>Organization</th>
+            <th>Status</th>
+            <th>Email Sent</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsTable"></tbody>
+      </table>
+      <div id="noBookings" class="no-bookings" style="display: none;">
+        <div class="no-bookings-icon">📭</div>
+        <h3>No Bookings Found</h3>
+        <p>There are no booking requests matching your criteria.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Detail Modal -->
+  <div id="detailModal" class="modal admin-modal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2>Booking Details</h2>
+        <button class="modal-close" onclick="closeDetailModal()">×</button>
+      </div>
+      <div class="modal-body" id="bookingDetail"></div>
+      <div class="modal-footer">
+        <button class="btn-decline" onclick="updateStatus('declined')">
+          <span class="btn-text">Decline</span>
+          <span class="btn-loading" style="display:none;">Sending...</span>
+        </button>
+        <button class="btn-confirm" onclick="updateStatus('confirmed')">
+          <span class="btn-text">Confirm Booking</span>
+          <span class="btn-loading" style="display:none;">Sending...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <div class="toast-icon"></div>
+    <div class="toast-message"></div>
+  </div>
+
+  <script src="js/email-config.js"></script>
+  <script src="js/email-templates.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
